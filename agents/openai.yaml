@@ -1,0 +1,4 @@
+interface:
+  display_name: "Template Fidelity Renderer"
+  short_description: "Understand and fill semi-structured DOCX templates"
+  default_prompt: "Use $template-fidelity-renderer to infer this DOCX template's format contract, write my content into a working copy, and verify the final layout."

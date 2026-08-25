@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/template-fidelity/content-ir.schema.json",
+  "title": "Presentation-neutral DOCX Content IR",
+  "type": "object",
+  "required": ["schema_version", "blocks"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "source": {"type": "object"},
+    "blocks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "type"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "type": {"enum": ["heading", "paragraph", "list_item", "caption", "table", "image", "page_break"]},
+          "role": {"type": "string"},
+          "level": {"type": "integer", "minimum": 1, "maximum": 6},
+          "runs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["text", "marks"],
+              "properties": {
+                "text": {"type": "string"},
+                "marks": {"type": "array", "items": {"enum": ["bold", "italic", "underline"]}}
+              }
+            }
+          },
+          "rows": {"type": "array"}
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "additionalProperties": true
+}

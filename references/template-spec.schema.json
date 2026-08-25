@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/template-fidelity/template-spec.schema.json",
+  "title": "Template Contract",
+  "type": "object",
+  "required": ["schema_version", "status", "template", "roles", "reference_registry", "protected_parts"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "status": {"enum": ["ready", "needs_review"]},
+    "review_reasons": {"type": "array", "items": {"type": "string"}},
+    "template": {
+      "type": "object",
+      "required": ["source", "sha256"],
+      "properties": {
+        "source": {"type": "string"},
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "legacy_source": {"type": "string"}
+      },
+      "additionalProperties": true
+    },
+    "roles": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["properties"],
+        "properties": {
+          "reference": {"type": ["string", "null"]},
+          "sample_count": {"type": "integer", "minimum": 0},
+          "properties": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "required": ["value", "source_type", "priority", "confidence", "evidence"]
+            }
+          }
+        }
+      }
+    },
+    "reference_registry": {"type": "object"},
+    "protected_parts": {"type": "object", "additionalProperties": {"type": "string"}},
+    "unresolved_conflicts": {"type": "array"},
+    "warnings": {"type": "array"}
+  },
+  "additionalProperties": true
+}

@@ -1,0 +1,95 @@
+# Template Fidelity Renderer
+
+面向项目申请书、基金本子、软件需求书、技术方案、合同和论文等正式文档的半结构化 DOCX 模板理解、内容写入与保真验收 Skill。
+
+它把甲方提供的 DOC/DOCX 作为输出底稿，综合读取 Word 样式、直接格式、Section、页眉页脚、示例文字、正文格式说明和 Word 批注，编译出可审计的 `template_spec.yaml`。其他 Documents Skill 可以专注写作，再通过不携带展示格式的 Content IR 接入本 Skill 完成最终排版。
+
+## 核心流程
+
+```text
+Client DOC/DOCX
+    → Template Preflight
+    → Evidence + Template Spec
+    → Markdown/DOCX Content IR
+    → Reference-block Filling
+    → Mechanical Validation
+    → PDF Render + Visual Review
+```
+
+主要能力：
+
+- 解析 `docDefaults → basedOn → Named Style → direct formatting` 样式级联
+- 正确读取 `w:rFonts/@w:eastAsia`、中文字号、固定行距、缩进和页边距
+- 从正文格式说明和 Word 批注提取规则，并保留 evidence、priority、confidence 和 provenance
+- 识别标题、正文、表头、表体、题注、目录、页眉页脚和页码等语义角色
+- 使用模板中的 reference paragraph 克隆新增内容
+- 检查插入内容的有效格式及 styles、numbering、settings、header/footer 漂移
+- 继续复用原有字段刷新、PDF 渲染、视觉 diff 和 delivery gate
+
+## 安装到 ChatGPT / Codex
+
+```bash
+python ~/.codex/skills/.system/skill-installer/scripts/install-skill-from-github.py \
+  --repo baiyeweiguang/template-fidelity-renderer \
+  --path . \
+  --name template-fidelity-renderer
+```
+
+安装完成后，在下一轮对话中使用 `$template-fidelity-renderer`。
+
+## 快速使用
+
+先编译模板约束：
+
+```bash
+python scripts/template_preflight.py TEMPLATE.docx \
+  --output-dir /tmp/template-preflight
+```
+
+旧版 `.doc` 也可以直接输入，原文件保持只读，转换结果写入输出目录。
+
+把其他写作流程生成的 Markdown 或 DOCX 转成 Content IR：
+
+```bash
+python scripts/content_ir.py from-markdown draft.md --output content_ir.json
+python scripts/content_ir.py from-docx authored.docx --output content_ir.json
+```
+
+按模板 reference block 写入并验证：
+
+```bash
+python scripts/fill_content_ir.py /tmp/template-preflight/template_spec.yaml \
+  --content content_ir.json \
+  --anchor-text "正文锚点" \
+  --insert after \
+  --output working.docx \
+  --report working.content-fill.json
+
+python scripts/validate_template_contract.py \
+  /tmp/template-preflight/template_spec.yaml working.docx \
+  --insertion-report working.content-fill.json \
+  --report working.contract-verify.json
+```
+
+完整工作流、保真边界和已有占位符、书签、内容控件、表格循环、图片替换路线见 [SKILL.md](SKILL.md)。
+
+## 测试
+
+```bash
+python scripts/run_template_understanding_tests.py
+python scripts/run_regression_tests.py --workdir /tmp/template-fidelity-regression
+```
+
+## 依赖与交付边界
+
+- Python 3.10+；核心 DOCX 功能使用 `python-docx` 和 `PyYAML`
+- 旧版 `.doc` 转换及 PDF 渲染建议安装 LibreOffice
+- PDF 检查建议安装 Poppler
+- 模板所需中文字体必须在渲染环境中合法安装；缺失字体会保留为交付风险
+- 表格和图片使用显式 `table_loops` / `image_fields` 映射，不做未经确认的自动猜测
+
+本项目衍生自万涂幻象工具箱中的 `template-fidelity-renderer`。来源与新增实现说明见 [NOTICE.md](NOTICE.md)，许可条件见 [LICENSE](LICENSE)。
+
+## 微信赞赏
+
+项目永久免费使用。如果它帮到了你，欢迎[请原作者祥瑞喝杯咖啡](https://pay.xiangruiai.com/?project=template-fidelity-renderer)。赞赏完全自愿，不解锁任何功能。
