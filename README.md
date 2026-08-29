@@ -35,7 +35,14 @@ Client DOC/DOCX
 skills/template-fidelity-renderer/SKILL.md
 ```
 
-在 ChatGPT 桌面端中，可通过个人或团队 marketplace 安装本 Plugin。安装后刷新 ChatGPT，并在新对话中调用 `@template-fidelity-renderer`。
+仓库包含可由 GitHub 添加的 marketplace。在 Codex CLI 或 ChatGPT/Codex 桌面端所带的 CLI 中运行：
+
+```bash
+codex plugin marketplace add baiyeweiguang/template-fidelity-renderer
+codex plugin add template-fidelity-renderer@template-fidelity-renderer-marketplace
+```
+
+随后重启桌面端，并在新对话中调用 `@template-fidelity-renderer`。ChatGPT 网页端不会读取本机或远程容器中的 marketplace 配置；若需直接出现在网页公共 Plugins Directory，需要通过 OpenAI Platform 提交并完成审核。
 
 如果只需要在 Codex CLI / IDE 中安装独立 Skill：
 

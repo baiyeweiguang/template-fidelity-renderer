@@ -1,0 +1,21 @@
+{
+  "name": "template-fidelity-renderer-marketplace",
+  "interface": {
+    "displayName": "Template Fidelity Renderer"
+  },
+  "plugins": [
+    {
+      "name": "template-fidelity-renderer",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/baiyeweiguang/template-fidelity-renderer.git",
+        "ref": "main"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}
