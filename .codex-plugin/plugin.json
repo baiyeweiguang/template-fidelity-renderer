@@ -1,0 +1,36 @@
+{
+  "name": "template-fidelity-renderer",
+  "version": "0.1.0",
+  "description": "Understand, fill, and verify semi-structured DOCX templates while preserving template fidelity.",
+  "author": {
+    "name": "baiyeweiguang",
+    "url": "https://github.com/baiyeweiguang"
+  },
+  "homepage": "https://github.com/baiyeweiguang/template-fidelity-renderer",
+  "repository": "https://github.com/baiyeweiguang/template-fidelity-renderer",
+  "keywords": [
+    "docx",
+    "word",
+    "templates",
+    "ooxml",
+    "document-automation"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Template Fidelity Renderer",
+    "shortDescription": "Preserve and enforce DOCX template formatting",
+    "longDescription": "Compile formatting evidence from semi-structured DOCX templates into an auditable specification, insert authored content through template-native references, and verify OOXML and rendered fidelity.",
+    "developerName": "baiyeweiguang",
+    "category": "Productivity",
+    "capabilities": [
+      "Write"
+    ],
+    "websiteURL": "https://github.com/baiyeweiguang/template-fidelity-renderer",
+    "defaultPrompt": [
+      "Analyze this DOCX template and compile its formatting rules.",
+      "Write this content into the template while preserving its layout.",
+      "Validate this DOCX for template drift and rendering problems."
+    ],
+    "brandColor": "#3B82F6"
+  }
+}

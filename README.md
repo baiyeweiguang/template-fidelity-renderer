@@ -28,10 +28,21 @@ Client DOC/DOCX
 
 ## 安装到 ChatGPT / Codex
 
+仓库已经按 ChatGPT Plugin 标准打包：
+
+```text
+.codex-plugin/plugin.json
+skills/template-fidelity-renderer/SKILL.md
+```
+
+在 ChatGPT 桌面端中，可通过个人或团队 marketplace 安装本 Plugin。安装后刷新 ChatGPT，并在新对话中调用 `@template-fidelity-renderer`。
+
+如果只需要在 Codex CLI / IDE 中安装独立 Skill：
+
 ```bash
 python ~/.codex/skills/.system/skill-installer/scripts/install-skill-from-github.py \
   --repo baiyeweiguang/template-fidelity-renderer \
-  --path . \
+  --path skills/template-fidelity-renderer \
   --name template-fidelity-renderer
 ```
 
@@ -42,7 +53,7 @@ python ~/.codex/skills/.system/skill-installer/scripts/install-skill-from-github
 先编译模板约束：
 
 ```bash
-python scripts/template_preflight.py TEMPLATE.docx \
+python skills/template-fidelity-renderer/scripts/template_preflight.py TEMPLATE.docx \
   --output-dir /tmp/template-preflight
 ```
 
@@ -51,33 +62,33 @@ python scripts/template_preflight.py TEMPLATE.docx \
 把其他写作流程生成的 Markdown 或 DOCX 转成 Content IR：
 
 ```bash
-python scripts/content_ir.py from-markdown draft.md --output content_ir.json
-python scripts/content_ir.py from-docx authored.docx --output content_ir.json
+python skills/template-fidelity-renderer/scripts/content_ir.py from-markdown draft.md --output content_ir.json
+python skills/template-fidelity-renderer/scripts/content_ir.py from-docx authored.docx --output content_ir.json
 ```
 
 按模板 reference block 写入并验证：
 
 ```bash
-python scripts/fill_content_ir.py /tmp/template-preflight/template_spec.yaml \
+python skills/template-fidelity-renderer/scripts/fill_content_ir.py /tmp/template-preflight/template_spec.yaml \
   --content content_ir.json \
   --anchor-text "正文锚点" \
   --insert after \
   --output working.docx \
   --report working.content-fill.json
 
-python scripts/validate_template_contract.py \
+python skills/template-fidelity-renderer/scripts/validate_template_contract.py \
   /tmp/template-preflight/template_spec.yaml working.docx \
   --insertion-report working.content-fill.json \
   --report working.contract-verify.json
 ```
 
-完整工作流、保真边界和已有占位符、书签、内容控件、表格循环、图片替换路线见 [SKILL.md](SKILL.md)。
+完整工作流、保真边界和已有占位符、书签、内容控件、表格循环、图片替换路线见 [SKILL.md](skills/template-fidelity-renderer/SKILL.md)。
 
 ## 测试
 
 ```bash
-python scripts/run_template_understanding_tests.py
-python scripts/run_regression_tests.py --workdir /tmp/template-fidelity-regression
+python skills/template-fidelity-renderer/scripts/run_template_understanding_tests.py
+python skills/template-fidelity-renderer/scripts/run_regression_tests.py --workdir /tmp/template-fidelity-regression
 ```
 
 ## 依赖与交付边界
